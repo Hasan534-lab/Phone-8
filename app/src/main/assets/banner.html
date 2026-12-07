@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;outline:none;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;color:#fff}
+.card{position:absolute;animation:sl .36s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateY(-115%);opacity:0}to{transform:none;opacity:1}}
+button{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+/* ---------- Huawei (reference 720px wide, 1vw = 7.2px) ---------- */
+.hw .card{left:1.4vw;top:1vw;width:97.2vw;height:35.4vw;border-radius:4.4vw;background:#232326}
+.hw .sim{position:absolute;left:5.6vw;top:3.6vw;width:4.2vw;height:4.2vw;color:#4caf63}
+.hw .sim b{position:absolute;left:3.5vw;top:-.6vw;font-size:2vw;font-weight:600}
+.hw .hd{position:absolute;left:12.2vw;top:3.7vw;font-size:2.85vw;line-height:4vw;color:#bdbdc2}
+.hw .nm{position:absolute;left:5.6vw;top:11.2vw;right:22vw;font-size:3.6vw;line-height:4.8vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw .nu{position:absolute;left:5.6vw;top:16.6vw;right:22vw;font-size:3vw;line-height:4.2vw;color:#b4b4b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw .av{position:absolute;left:83.3vw;top:11.2vw;width:11.1vw;height:11.1vw;border-radius:50%;background:center/cover no-repeat;display:none}
+.hw .bt{position:absolute;top:25vw;height:7.8vw;display:flex;align-items:center;gap:1.6vw;font-size:3vw;letter-spacing:.15vw;color:#6e95ee;font-weight:500}
+.hw .bt svg{width:6.2vw;height:6.2vw}
+.hw .bt:active{opacity:.6}
+.hw #dc{left:5.4vw}.hw #dc svg{color:#e0493f}
+.hw #an{left:31.2vw}.hw #an svg{color:#46b04e}
+.sm .hwonly,.hw .smonly{display:none!important}
+/* ---------- Samsung (reference 720px wide) ---------- */
+.sm .card{left:5.3vw;top:.8vw;width:89.4vw;height:47vw;border-radius:6.7vw;background:rgba(58,58,61,.98);direction:rtl}
+.sm .tp{position:absolute;right:6.5vw;top:5.4vw;font-size:2.8vw;line-height:4vw;color:#d6d6d9}
+.sm .nm{position:absolute;right:6.5vw;left:26vw;top:11.6vw;font-size:5vw;line-height:6.6vw;font-weight:700;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm .sb{position:absolute;right:6.5vw;top:20.9vw;font-size:2.8vw;line-height:4vw;color:#d6d6d9}
+.sm .cb{position:absolute;top:31.2vw;width:11.1vw;height:11.1vw;border-radius:50%;display:grid;place-items:center;color:#fff}
+.sm .cb svg{width:5vw;height:5vw}
+.sm .cb:active{filter:brightness(.85)}
+.sm #an{left:3.7vw;background:#17a95b}
+.sm #dc{right:3.7vw;background:#d9433b}
+.sm .ms{position:absolute;left:0;right:0;top:34.4vw;text-align:center;display:flex;flex-direction:column;align-items:center;font-size:2.9vw;font-weight:700;line-height:3.6vw}
+.sm .ms svg{width:3.4vw;height:3.4vw;margin-top:1.6vw;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm .hd,.sm .nu,.sm .sim,.sm .bt,.sm .av{display:none}
+.hw .tp,.hw .sb,.hw .cb,.hw .ms{display:none}
+</style></head>
+<body>
+<div id="root">
+ <div class="card" id="card">
+  <!-- huawei -->
+  <div class="sim"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><b>1</b></div>
+  <div class="hd">Incoming call</div>
+  <div class="av" id="av"></div>
+  <div class="nu" id="nu"></div>
+  <button class="bt" id="dc"><svg viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(135deg)"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span class="hwonly" id="dcl">DECLINE</span></button>
+  <button class="bt" id="an"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span class="hwonly" id="anl">ANSWER</span></button>
+  <!-- shared -->
+  <div class="tp">تماس ورودی</div>
+  <div class="nm" id="nm"></div>
+  <div class="sb">تلفن همراه</div>
+  <div class="ms" id="ms"><span>ارسال پیام</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+ </div>
+</div>
+<script>
+var D=/*DATA*/null;
+(function(){
+ if(!D)D={theme:'huawei',contact:{name:'Pedar',num:'+98 915 100 1234',photo:''},region:'Iran',hideNum:false};
+ var sam=D.theme==='samsung',c=D.contact||{};
+ document.body.className=sam?'sm':'hw';
+ document.getElementById('nm').textContent=c.name||'';
+ var nu=document.getElementById('nu');nu.textContent=(D.hideNum||!c.num)?'':c.num+(D.region?' '+D.region:'');
+ var av=document.getElementById('av');if(c.photo){av.style.backgroundImage='url('+c.photo+')';av.style.display='block'}
+ function go(m){try{NB[m]()}catch(e){}}
+ document.getElementById('an').onclick=function(e){e.stopPropagation();go('answer')};
+ document.getElementById('dc').onclick=function(e){e.stopPropagation();go('decline')};
+ document.getElementById('ms').onclick=function(e){e.stopPropagation();go('decline')};
+ document.getElementById('card').onclick=function(){go('open')};
+ if(sam){document.querySelectorAll('.hwonly').forEach(function(x){x.style.display='none'})}
+ var ph='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
+ if(sam){document.getElementById('an').className='cb';document.getElementById('dc').className='cb';document.getElementById('an').innerHTML=ph;document.getElementById('dc').innerHTML=ph.replace('<svg ','<svg style="transform:rotate(135deg)" ')}
+})();
+</script>
+</body></html>
